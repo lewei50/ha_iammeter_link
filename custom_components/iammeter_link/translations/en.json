@@ -1,0 +1,155 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to the IAMMETER website",
+        "description": "Use the username and password for your IAMMETER website account. If you do not have an account, register first: https://www.iammeter.com/home/login?clientid=f466e14cf5474fcca6877d2c8a398263&register=1\n\n{cloud_error}",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      },
+      "virtual_sn": {
+        "title": "Choose a Virtual SN",
+        "description": "Select an available Virtual SN or apply for one automatically.\n\n{cloud_error}",
+        "data": {
+          "virtual_sn_choice": "Virtual SN"
+        }
+      },
+      "place": {
+        "title": "Bind the Virtual SN",
+        "description": "This Virtual SN is not bound to a place yet.\n\n{cloud_error}",
+        "data": {
+          "place_action": "Place action"
+        }
+      },
+      "existing_site": {
+        "title": "Select an existing place",
+        "description": "Choose the place that should receive data from this Virtual SN.\n\n{cloud_error}",
+        "data": {
+          "place_id": "Place"
+        }
+      },
+      "phase_count": {
+        "title": "Select phases",
+        "description": "Choose how many phases of data Home Assistant will upload. {phase_count_notice}",
+        "data": {
+          "phase_count": "Number of phases"
+        }
+      },
+      "phase_use_types": {
+        "title": "Select phase use types",
+        "description": "Use types are saved to IAMMETER Cloud and do not need to be sent with each upload.\n\n{cloud_error}",
+        "data": {
+          "phase_0_use_type": "Phase A use type",
+          "phase_1_use_type": "Phase B use type",
+          "phase_2_use_type": "Phase C use type"
+        }
+      },
+      "data_config": {
+        "title": "Select data item sensors",
+        "description": "Select the Home Assistant sensor entity for each data item. Leave unused items empty; they will be uploaded as 0.",
+        "data": {
+          "phase_0_voltage": "Phase A voltage sensor",
+          "phase_0_current": "Phase A current sensor",
+          "phase_0_power": "Phase A power sensor",
+          "phase_0_grid_import_energy": "Phase A import energy sensor",
+          "phase_0_grid_feedin_energy": "Phase A feed-in energy sensor",
+          "phase_0_inverter_generation_energy": "Phase A generation energy sensor",
+          "phase_0_load_consumption_energy": "Phase A consumption energy sensor",
+          "phase_0_storage_charge_energy": "Phase A charge energy sensor",
+          "phase_0_storage_discharge_energy": "Phase A discharge energy sensor",
+          "phase_0_soc": "Phase A SOC sensor",
+          "phase_1_voltage": "Phase B voltage sensor",
+          "phase_1_current": "Phase B current sensor",
+          "phase_1_power": "Phase B power sensor",
+          "phase_1_grid_import_energy": "Phase B import energy sensor",
+          "phase_1_grid_feedin_energy": "Phase B feed-in energy sensor",
+          "phase_1_inverter_generation_energy": "Phase B generation energy sensor",
+          "phase_1_load_consumption_energy": "Phase B consumption energy sensor",
+          "phase_1_storage_charge_energy": "Phase B charge energy sensor",
+          "phase_1_storage_discharge_energy": "Phase B discharge energy sensor",
+          "phase_1_soc": "Phase B SOC sensor",
+          "phase_2_voltage": "Phase C voltage sensor",
+          "phase_2_current": "Phase C current sensor",
+          "phase_2_power": "Phase C power sensor",
+          "phase_2_grid_import_energy": "Phase C import energy sensor",
+          "phase_2_grid_feedin_energy": "Phase C feed-in energy sensor",
+          "phase_2_inverter_generation_energy": "Phase C generation energy sensor",
+          "phase_2_load_consumption_energy": "Phase C consumption energy sensor",
+          "phase_2_storage_charge_energy": "Phase C charge energy sensor",
+          "phase_2_storage_discharge_energy": "Phase C discharge energy sensor",
+          "phase_2_soc": "Phase C SOC sensor"
+        }
+      }
+    },
+    "error": {
+      "already_configured": "This Virtual SN is already configured.",
+      "cannot_connect": "Failed to connect to IAMMETER Cloud.",
+      "invalid_auth": "Invalid IAMMETER username or password.",
+      "no_sites": "No existing places are available."
+    },
+    "abort": {
+      "already_configured": "This Virtual SN is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Select phases",
+        "description": "Choose how many phases of data Home Assistant will upload. {phase_count_notice}",
+        "data": {
+          "phase_count": "Number of phases"
+        }
+      },
+      "phase_use_types": {
+        "title": "Update phase use types",
+        "description": "Use types are saved to IAMMETER Cloud and do not need to be sent with each upload.\n\n{cloud_error}",
+        "data": {
+          "phase_0_use_type": "Phase A use type",
+          "phase_1_use_type": "Phase B use type",
+          "phase_2_use_type": "Phase C use type"
+        }
+      },
+      "data_config": {
+        "title": "Update data item sensors",
+        "description": "Select the Home Assistant sensor entity for each data item. Leave unused items empty; they will be uploaded as 0.",
+        "data": {
+          "phase_0_voltage": "Phase A voltage sensor",
+          "phase_0_current": "Phase A current sensor",
+          "phase_0_power": "Phase A power sensor",
+          "phase_0_grid_import_energy": "Phase A import energy sensor",
+          "phase_0_grid_feedin_energy": "Phase A feed-in energy sensor",
+          "phase_0_inverter_generation_energy": "Phase A generation energy sensor",
+          "phase_0_load_consumption_energy": "Phase A consumption energy sensor",
+          "phase_0_storage_charge_energy": "Phase A charge energy sensor",
+          "phase_0_storage_discharge_energy": "Phase A discharge energy sensor",
+          "phase_0_soc": "Phase A SOC sensor",
+          "phase_1_voltage": "Phase B voltage sensor",
+          "phase_1_current": "Phase B current sensor",
+          "phase_1_power": "Phase B power sensor",
+          "phase_1_grid_import_energy": "Phase B import energy sensor",
+          "phase_1_grid_feedin_energy": "Phase B feed-in energy sensor",
+          "phase_1_inverter_generation_energy": "Phase B generation energy sensor",
+          "phase_1_load_consumption_energy": "Phase B consumption energy sensor",
+          "phase_1_storage_charge_energy": "Phase B charge energy sensor",
+          "phase_1_storage_discharge_energy": "Phase B discharge energy sensor",
+          "phase_1_soc": "Phase B SOC sensor",
+          "phase_2_voltage": "Phase C voltage sensor",
+          "phase_2_current": "Phase C current sensor",
+          "phase_2_power": "Phase C power sensor",
+          "phase_2_grid_import_energy": "Phase C import energy sensor",
+          "phase_2_grid_feedin_energy": "Phase C feed-in energy sensor",
+          "phase_2_inverter_generation_energy": "Phase C generation energy sensor",
+          "phase_2_load_consumption_energy": "Phase C consumption energy sensor",
+          "phase_2_storage_charge_energy": "Phase C charge energy sensor",
+          "phase_2_storage_discharge_energy": "Phase C discharge energy sensor",
+          "phase_2_soc": "Phase C SOC sensor"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to IAMMETER Cloud."
+    }
+  }
+}

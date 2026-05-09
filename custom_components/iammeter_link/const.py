@@ -2,6 +2,44 @@
 
 DOMAIN = "iammeter_link"
 IAMMETER_API_URL = "http://open.iammeter.com/api/V1/sensor/UploadSensor"
+IAMMETER_CLOUD_API_BASE_URL = "https://www.iammeter.com/api/v1"
+IAMMETER_REGISTER_URL = (
+    "https://www.iammeter.com/home/login?"
+    "clientid=f466e14cf5474fcca6877d2c8a398263&register=1"
+)
+UPLOAD_VERSION = "HA_LINK1.01"
+
+CONF_TOKEN = "token"
+CONF_USERNAME = "username"
+CONF_USER_ID = "user_id"
+CONF_DEVICE_SN = "device_sn"
+CONF_PLACE_ID = "place_id"
+CONF_PLACE_NAME = "place_name"
+CONF_PHASE_COUNT = "phase_count"
+
+PHASES = (0, 1, 2)
+PHASE_NAMES = {0: "A", 1: "B", 2: "C"}
+PHASE_DATA_FIELDS = (
+    "voltage",
+    "current",
+    "power",
+    "import_energy",
+    "export_energy",
+)
+PHASE_SOC_FIELD = "soc"
+
+USE_TYPE_GRID = 1
+USE_TYPE_INVERTER = 2
+USE_TYPE_LOAD = 3
+USE_TYPE_AC_STORAGE = 4
+PHASE_USE_TYPES = {
+    USE_TYPE_GRID: "Grid",
+    USE_TYPE_INVERTER: "Inverter",
+    USE_TYPE_LOAD: "Load",
+    USE_TYPE_AC_STORAGE: "AC Storage",
+}
+
+UNUSED_SENSOR_VALUE = "0"
 
 # Sensor fields for single-phase meter
 SINGLE_PHASE_SENSORS = [
