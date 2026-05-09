@@ -8,5 +8,5 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/lewei50/ha_iammeter_link/issues",
   "requirements": [],
-  "version": "v1.1.0"
+  "version": "v1.1.1"
 }

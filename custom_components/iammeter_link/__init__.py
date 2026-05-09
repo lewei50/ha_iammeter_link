@@ -23,6 +23,7 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 SEND_INTERVAL_SECONDS = 60
+MIN_SEND_INTERVAL_SECONDS = 10
 
 
 async def async_setup(hass: HomeAssistant, config: dict):
@@ -74,20 +75,31 @@ async def _start_sending_data(hass: HomeAssistant, entry: ConfigEntry):
 
     async def send_data_to_iammeter():
         """Periodically get Home Assistant sensor data and send to IAMMETER Cloud."""
+        send_interval = SEND_INTERVAL_SECONDS
+
         while True:
             try:
                 sensor_data = _build_sensor_payload(hass, entry)
                 async with session.post(IAMMETER_API_URL, json=sensor_data) as response:
+                    try:
+                        response_data = await response.json(content_type=None)
+                    except ValueError:
+                        response_data = {"raw": await response.text()}
+
                     if response.status == HTTPStatus.OK:
+                        send_interval = _upload_interval(response_data, send_interval)
                         _LOGGER.info(
-                            "Data successfully sent to IAMMETER Cloud: %s",
+                            "Data successfully sent to IAMMETER Cloud: %s, "
+                            "next interval: %s seconds",
                             sensor_data,
+                            send_interval,
                         )
                     else:
                         _LOGGER.error(
-                            "Send failed, status code: %d, data: %s",
+                            "Send failed, status code: %d, data: %s, response: %s",
                             response.status,
                             sensor_data,
+                            response_data,
                         )
             except ValueError as exc:
                 _LOGGER.warning("Invalid sensor data detected, skipping upload: %s", exc)
@@ -96,7 +108,7 @@ async def _start_sending_data(hass: HomeAssistant, entry: ConfigEntry):
             except Exception as exc:  # noqa: BLE001
                 _LOGGER.error("Error sending data: %s", exc)
 
-            await asyncio.sleep(SEND_INTERVAL_SECONDS)
+            await asyncio.sleep(send_interval)
 
     entry_data["task"] = hass.loop.create_task(send_data_to_iammeter())
 
@@ -109,6 +121,31 @@ def _config_value(entry, key, default=None):
 def _phase_field_key(index, field):
     """Return the normalized config key for a phase data field."""
     return f"phase_{index}_{field}"
+
+
+def _upload_interval(response_data, current_interval):
+    """Return the next upload interval from the server response."""
+    if not isinstance(response_data, dict):
+        return SEND_INTERVAL_SECONDS
+
+    data = response_data.get("data") or response_data.get("Data") or {}
+    if not isinstance(data, dict) or "interval" not in data:
+        return SEND_INTERVAL_SECONDS
+
+    try:
+        interval = int(data["interval"])
+    except (TypeError, ValueError):
+        _LOGGER.warning("Ignoring invalid IAMMETER upload interval: %s", data["interval"])
+        return current_interval
+
+    if interval < MIN_SEND_INTERVAL_SECONDS:
+        _LOGGER.warning("Ignoring too-small IAMMETER upload interval: %s", interval)
+        return current_interval
+
+    if interval != current_interval:
+        _LOGGER.info("IAMMETER upload interval changed to %s seconds", interval)
+
+    return interval
 
 
 def _is_unused(value):
